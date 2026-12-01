@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep public catalogue data in a shared TanStack Query cache, primed by route loaders; this avoids duplicated requests between catalogue and details.
+- Use URL search parameters for catalogue filters; this preserves shareable searches and browser history.
+- Keep favorites in a root React context for the current session, without accounts; this keeps the frontend workshop prototype free of backend dependencies.
+- Use a JSON metadata fallback and local placeholder, with posters stored through asset pointers; this supports API outages while keeping repository size small.
+- Only accept YouTube trailer IDs supplied by metadata, never streaming sources; this keeps video previews within the assignment’s authorized-media scope.
